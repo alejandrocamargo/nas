@@ -1,0 +1,7 @@
+app_name: "NAS"
+host: "0.0.0.0"
+port: 8000
+shared_folders:
+  - name: "Finance"
+    path: "/Volumes/NO NAME/Finance"
+    route: "finance"

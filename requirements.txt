@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+pyyaml
+python-multipart
+jinja2
+aiofiles

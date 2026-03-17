@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- Inject server-side data for the JS SPA -->
+<script>
+  window.APP_CONFIG = {
+    folders: {{ folders | tojson }},
+    appName: "{{ app_name }}"
+  };
+</script>
+
+<!-- ===== App Shell ===== -->
+<div id="app">
+
+  <!-- Mobile sidebar backdrop -->
+  <div id="sidebar-backdrop"></div>
+
+  <!-- Sidebar -->
+  <nav id="sidebar" aria-label="Shared folders">
+    <div class="sidebar-header">
+      <span class="sidebar-logo">📂</span>
+      <span class="sidebar-title" id="app-name"></span>
+    </div>
+    <ul id="folder-list" role="list"></ul>
+  </nav>
+
+  <!-- Main area -->
+  <div id="main-wrapper">
+
+    <header id="top-bar">
+      <button id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true">&#9776;</button>
+      <nav id="breadcrumb" aria-label="Breadcrumb"></nav>
+    </header>
+
+    <main id="content">
+      <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+        <div class="drop-message">
+          <span class="drop-icon">⬆</span>
+          <p>Drop files to upload</p>
+        </div>
+      </div>
+      <div id="empty-state" class="empty-state hidden">
+        <span class="empty-icon">📂</span>
+        <p>Select a folder from the sidebar to browse files.</p>
+      </div>
+
+      <div id="file-browser" class="hidden">
+        <div class="table-toolbar">
+          <span id="item-count" class="item-count"></span>
+          <div class="toolbar-actions">
+            <input type="file" id="upload-input" multiple hidden />
+            <button id="upload-btn" class="btn btn-primary" title="Upload files">⬆ Upload</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table id="file-table" aria-label="Files">
+            <thead>
+              <tr>
+                <th id="th-name" class="sortable" data-col="name" tabindex="0" role="columnheader" aria-sort="ascending">
+                  Name <span class="sort-icon" aria-hidden="true">▲</span>
+                </th>
+                <th id="th-size" class="sortable" data-col="size" tabindex="0" role="columnheader" aria-sort="none">
+                  Size <span class="sort-icon" aria-hidden="true"></span>
+                </th>
+                <th id="th-modified" class="sortable" data-col="modified" tabindex="0" role="columnheader" aria-sort="none">
+                  Modified <span class="sort-icon" aria-hidden="true"></span>
+                </th>
+                <th class="th-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="file-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="loading-state" class="loading-state hidden">
+        <div class="spinner" aria-label="Loading"></div>
+      </div>
+
+      <div id="error-state" class="error-state hidden">
+        <span class="error-icon">⚠️</span>
+        <p id="error-message"></p>
+      </div>
+    </main>
+
+  </div><!-- /main-wrapper -->
+
+</div><!-- /app -->
+
+<!-- ===== Modal ===== -->
+<div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modal-title" class="modal-title"></h2>
+      <div class="modal-actions">
+        <a id="modal-download-btn" class="btn btn-secondary" href="#" download aria-label="Download file">
+          ⬇ Download
+        </a>
+        <button id="modal-close-btn" class="btn btn-icon" aria-label="Close preview">✕</button>
+      </div>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- Upload progress panel -->
+<div id="upload-panel" class="upload-panel hidden" aria-live="polite">
+  <div class="upload-panel-header">
+    <span class="upload-panel-title">Uploads</span>
+    <button id="upload-panel-close" class="btn btn-icon" aria-label="Close">✕</button>
+  </div>
+  <ul id="upload-list" class="upload-list"></ul>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
