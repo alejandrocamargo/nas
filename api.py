@@ -7,6 +7,8 @@ from __future__ import annotations
 import mimetypes
 from pathlib import Path
 
+from typing import List
+
 from fastapi import APIRouter, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
@@ -144,7 +146,7 @@ async def serve_file(
 async def api_upload(
     route: str = Query(...),
     subpath: str = Query(default=""),
-    files: list[UploadFile] = File(...),
+    files: List[UploadFile] = File(...),
 ) -> JSONResponse:
     target_dir = _resolve(route, subpath)
 
