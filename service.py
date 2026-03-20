@@ -16,7 +16,7 @@ import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, AsyncGenerator, Callable
+from typing import Any, AsyncGenerator, Callable, Optional, Tuple
 
 import aiofiles
 
@@ -79,7 +79,7 @@ def resolve_path(route: str, subpath: str) -> Path:
 # Directory listing
 # ---------------------------------------------------------------------------
 
-def _file_info(entry: os.DirEntry) -> dict[str, Any] | None:
+def _file_info(entry: os.DirEntry) -> Optional[dict[str, Any]]:
     try:
         st = entry.stat()
     except OSError:
@@ -142,7 +142,7 @@ async def file_streamer(path: Path, start: int, end: int) -> AsyncGenerator[byte
 
 def parse_range_header(
     range_header: str, file_size: int
-) -> tuple[int, int] | None:
+) -> Optional[Tuple[int, int]]:
     """
     Parse a ``Range: bytes=...`` header.
 
@@ -191,7 +191,10 @@ async def save_file(
 
     dest = target_dir / safe_name
     async with aiofiles.open(dest, "wb") as fh:
-        while chunk := await read_fn(CHUNK_SIZE):
+        while True:
+            chunk = await read_fn(CHUNK_SIZE)
+            if not chunk:
+                break
             await fh.write(chunk)
 
     return safe_name
